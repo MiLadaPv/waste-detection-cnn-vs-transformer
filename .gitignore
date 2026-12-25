@@ -5,8 +5,9 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-data/
-runs/
-runs_cpu/
-logs/
+/data/
+/runs/
+/runs_cpu/
+/reports_cpu/
+/logs/
 *.pt
