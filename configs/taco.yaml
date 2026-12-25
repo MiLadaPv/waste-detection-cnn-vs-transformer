@@ -1,0 +1,53 @@
+seed: 42
+
+paths:
+  raw_dir: data/raw/taco
+  processed_dir: data/processed/taco
+  runs_dir: runs
+  reports_dir: reports
+
+dataset:
+  name: taco
+  annotations_url: https://raw.githubusercontent.com/pedropro/TACO/master/data/annotations.json
+  # TACO-10 protocol from the TACO paper: 9 most frequent supercategories + "Other".
+  top_k_classes: 9
+  other_class_name: Other
+  merge_into_other: ["Unlabeled litter"]
+  max_image_side: 1280
+  download_workers: 16
+  split:
+    train: 0.8
+    val: 0.1
+    test: 0.1
+
+training:
+  imgsz: 640
+  epochs: 60
+  patience: 20
+  device: "0"
+  workers: 4
+  models:
+    - name: yolov8s
+      weights: yolov8s.pt
+      family: cnn
+      batch: 16
+    - name: yolov8m
+      weights: yolov8m.pt
+      family: cnn
+      batch: 16
+    - name: rtdetr-l
+      weights: rtdetr-l.pt
+      family: transformer
+      batch: 8
+
+benchmark:
+  imgsz: 640
+  warmup: 10
+  runs: 100
+  cpu_runs: 20
+  devices: ["cuda", "cpu"]
+  num_images: 50
+
+qualitative:
+  num_images: 6
+  conf: 0.35

@@ -1,0 +1,50 @@
+# Reduced-budget protocol for CPU-only machines.
+# Same data split and same budget for both families; smaller images and fewer epochs.
+seed: 42
+
+paths:
+  raw_dir: data/raw/taco
+  processed_dir: data/processed/taco
+  runs_dir: runs_cpu
+  reports_dir: reports_cpu
+
+dataset:
+  name: taco
+  annotations_url: https://raw.githubusercontent.com/pedropro/TACO/master/data/annotations.json
+  top_k_classes: 9
+  other_class_name: Other
+  merge_into_other: ["Unlabeled litter"]
+  max_image_side: 1280
+  download_workers: 16
+  split:
+    train: 0.8
+    val: 0.1
+    test: 0.1
+
+training:
+  imgsz: 320
+  epochs: 15
+  patience: 5
+  device: "cpu"
+  workers: 4
+  models:
+    - name: yolov8s
+      weights: yolov8s.pt
+      family: cnn
+      batch: 16
+    - name: rtdetr-l
+      weights: rtdetr-l.pt
+      family: transformer
+      batch: 16
+
+benchmark:
+  imgsz: 320
+  warmup: 5
+  runs: 50
+  cpu_runs: 50
+  devices: ["cpu"]
+  num_images: 50
+
+qualitative:
+  num_images: 6
+  conf: 0.35
