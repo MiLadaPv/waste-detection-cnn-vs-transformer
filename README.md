@@ -14,26 +14,18 @@ detection accuracy, inference speed and model complexity. The approved proposal 
 | Split | 80 / 10 / 10 by image, fixed seed 42 |
 | Models | `yolov8s` (11M params), `yolov8m` (26M), `rtdetr-l` (32M), all COCO-pretrained |
 | Budget | identical for all models: 640 px, 60 epochs, early stopping patience 20 |
-| Accuracy | mAP@0.5, mAP@0.5:0.95, precision, recall, F1, per-class mAP on the test split |
-| Efficiency | end-to-end latency (mean / p95) and FPS on GPU and CPU, #params, GFLOPs, checkpoint size, peak GPU memory |
+| Accuracy | mAP@0.5, mAP@0.5:0.95, precision, recall on the test split |
+| Efficiency | end-to-end latency and FPS on GPU and CPU, #params, peak GPU memory |
 
 `yolov8m` is included so that RT-DETR is also compared with a CNN of similar size, not only with a smaller one.
 
 ## Project structure
 
 ```
-configs/taco.yaml            experiment configuration (single source of truth)
-src/waste_detection/
-  config.py                  typed config loading and validation
-  data/                      TACO download, class mapping, split, COCO -> YOLO export
-  models.py                  YOLO / RT-DETR construction
-  training.py                fine-tuning under a shared budget
-  evaluation/                accuracy (test mAP) and efficiency (latency, size, memory)
-  reporting/                 results store, tables, trade-off plots, qualitative grids
-  pipeline.py                pipeline stages
-  cli.py                     command line entry point
-notebooks/train_on_gpu.ipynb full run on Colab / Kaggle GPU
-tests/                       unit tests (no GPU or network needed)
+configs/taco.yaml                         experiment configuration
+src/waste_detection/                      data, training, evaluation, report
+notebooks/taco_cnn_vs_transformer.ipynb   full run on Colab GPU
+tests/                                    unit tests (no GPU or network needed)
 ```
 
 ## Running
@@ -44,24 +36,22 @@ python -m pytest -q
 
 python -m waste_detection prepare        # download TACO and build data/processed/taco
 python -m waste_detection train          # or: train --models rtdetr-l
-python -m waste_detection evaluate
-python -m waste_detection benchmark      # --devices cuda cpu
-python -m waste_detection qualitative
+python -m waste_detection evaluate       # test metrics, speed benchmark, prediction images
 python -m waste_detection report         # tables and figures in reports/
 ```
 
-`python -m waste_detection all` runs every stage. Each stage reads its inputs from disk, so a stage can be
-re-run on its own (for example, after a Colab disconnect).
+Each stage reads its inputs from disk, so a stage can be re-run on its own.
+`train` reuses a finished model and resumes an interrupted one from `last.pt`.
+Use `train --force` to start that model again.
 
-Training needs a GPU. The easiest way is to open `notebooks/train_on_gpu.ipynb` in Google Colab or Kaggle.
+Training needs a GPU. The easiest way is to open `notebooks/taco_cnn_vs_transformer.ipynb` in Google Colab.
 
 ## Outputs
 
-- `reports/summary.md|csv`: one row per model with accuracy, size and speed
-- `reports/per_class.md|csv`: per-class mAP@0.5:0.95
-- `reports/accuracy_vs_latency_{cuda,cpu}.png`: trade-off plots
-- `reports/per_class_map.png`, `reports/qualitative_predictions.png`
-- `runs/<model>/`: Ultralytics training curves, confusion matrices and checkpoints
+- `reports/results/quality.csv`, `speed.csv`, `comparison.csv`, `summary.md`
+- `reports/figures/map_vs_params.png`, `map_vs_fps_{cuda,cpu}.png`
+- `reports/qualitative/<model>/`: prediction images on the test split
+- `runs/<model>/`: Ultralytics training curves and checkpoints
 
 ## Datasets beyond TACO
 

@@ -30,3 +30,13 @@ def count_parameters_millions(detector: Any) -> float:
 def best_weights_path(runs_dir: Path, spec: ModelSpec) -> Path:
     """Return the expected path to ``best.pt`` for a trained model."""
     return runs_dir / spec.name / "weights" / "best.pt"
+
+
+def last_weights_path(runs_dir: Path, spec: ModelSpec) -> Path:
+    """Return the expected path to ``last.pt`` used to resume interrupted training."""
+    return runs_dir / spec.name / "weights" / "last.pt"
+
+
+def training_complete_marker(runs_dir: Path, spec: ModelSpec) -> Path:
+    """Return the marker written only after a training run finishes normally."""
+    return runs_dir / spec.name / "TRAINING_COMPLETE"

@@ -34,6 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_train.add_argument("--models", nargs="+", help="Subset of model names to train")
     p_train.add_argument("--epochs", type=int, help="Override training epochs")
     p_train.add_argument("--device", type=str, help="Override device (e.g. '0' or 'cpu')")
+    p_train.add_argument("--force", action="store_true", help="Retrain even if a finished checkpoint exists")
 
     p_eval = sub.add_parser("evaluate", help="Evaluate trained models and benchmark speed")
     p_eval.add_argument("--models", nargs="+", help="Subset of model names to evaluate")
@@ -57,7 +58,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.stage == "prepare":
         prepare_taco(cfg, skip_download=args.skip_download)
     elif args.stage == "train":
-        train_all(cfg, model_names=args.models, epochs=args.epochs, device=args.device)
+        train_all(
+            cfg,
+            model_names=args.models,
+            epochs=args.epochs,
+            device=args.device,
+            force=args.force,
+        )
     elif args.stage == "evaluate":
         evaluate_all(
             cfg,
