@@ -11,3 +11,11 @@ __pycache__/
 /reports_cpu/
 /logs/
 *.pt
+
+/kaggle_download/
+
+# Course paperwork and defense drafts stay local.
+/docs/defense/
+/docs/proposal_waste_sorting_detection.md
+/proposal_waste_sorting_detection.md
+/proposal_brain_tumor_segmentation.md

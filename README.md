@@ -46,9 +46,22 @@ Use `train --force` to start that model again.
 
 Training needs a GPU. Open `notebooks/taco_cnn_vs_transformer.ipynb` in Google Colab with a T4 runtime, or in Kaggle with Accelerator GPU T4 and Internet on. The notebook stops if the hosted runtime has no CUDA device.
 
+## Results
+
+The comparison was trained and evaluated on a Kaggle Tesla T4. Test metrics and the trade-off discussion are in [`reports/analysis.md`](reports/analysis.md).
+
+| Model | mAP@0.5 | mAP@0.5:0.95 | Precision | Recall | T4 FPS | T4 latency, ms |
+|---|---:|---:|---:|---:|---:|---:|
+| YOLOv8s | 0.360 | 0.286 | 0.464 | 0.376 | 44.88 | 22.28 |
+| YOLOv8m | 0.360 | 0.289 | 0.373 | 0.404 | 25.79 | 38.78 |
+| RT-DETR-L | 0.417 | 0.355 | 0.528 | 0.395 | 16.07 | 62.21 |
+
+RT-DETR-L is the most accurate model. YOLOv8s is the fastest. YOLOv8m does not improve mAP enough to justify its extra cost on this split.
+
 ## Outputs
 
-- `reports/results/quality.csv`, `speed.csv`, `comparison.csv`, `summary.md`
+- `reports/analysis.md`: CNN vs Transformer comparison
+- `reports/results/quality.csv`, `speed.csv`, `comparison.csv`, `per_class.csv`, `summary.md`
 - `reports/figures/map_vs_params.png`, `map_vs_fps_{cuda,cpu}.png`
 - `reports/qualitative/<model>/`: prediction images on the test split
 - `runs/<model>/`: Ultralytics training curves and checkpoints
@@ -57,5 +70,5 @@ Training needs a GPU. Open `notebooks/taco_cnn_vs_transformer.ipynb` in Google C
 
 ZeroWaste (industrial conveyor belt) needs an access request with an academic e-mail on
 [Zenodo](https://zenodo.org/records/4899927). Its annotations are COCO-format, so the same
-`export_yolo_dataset` function can convert it once access is granted. TrashNet stays as the fallback
-classification task from the proposal.
+`export_yolo_dataset` function can convert it once access is granted. TrashNet is the fallback
+classification dataset.

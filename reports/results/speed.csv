@@ -1,0 +1,7 @@
+model,device,latency_ms,fps,peak_gpu_MB
+yolov8s,cuda,22.28,44.88,824.8
+yolov8s,cpu,111.68,8.95,
+yolov8m,cuda,38.78,25.79,1006.7
+yolov8m,cpu,231.79,4.31,
+rtdetr-l,cuda,62.21,16.07,1155.9
+rtdetr-l,cpu,590.96,1.69,
