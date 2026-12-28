@@ -2,8 +2,7 @@
 
 Course project for *Deep Learning in Computer Vision*. We compare a CNN-based detector (**YOLOv8**) with a
 Transformer-based real-time detector (**RT-DETR**) on waste detection and analyse the trade-off between
-detection accuracy, inference speed and model complexity. The approved proposal is in
-[`docs/proposal_waste_sorting_detection.md`](docs/proposal_waste_sorting_detection.md).
+detection accuracy, inference speed and model complexity.
 
 ## Experimental setup
 
