@@ -24,7 +24,7 @@ detection accuracy, inference speed and model complexity. The approved proposal 
 ```
 configs/taco.yaml                         experiment configuration
 src/waste_detection/                      data, training, evaluation, report
-notebooks/taco_cnn_vs_transformer.ipynb   full run on Colab GPU
+notebooks/taco_cnn_vs_transformer.ipynb   full run on Colab or Kaggle GPU
 tests/                                    unit tests (no GPU or network needed)
 ```
 
@@ -44,7 +44,7 @@ Each stage reads its inputs from disk, so a stage can be re-run on its own.
 `train` reuses a finished model and resumes an interrupted one from `last.pt`.
 Use `train --force` to start that model again.
 
-Training needs a GPU. The easiest way is to open `notebooks/taco_cnn_vs_transformer.ipynb` in Google Colab.
+Training needs a GPU. Open `notebooks/taco_cnn_vs_transformer.ipynb` in Google Colab with a T4 runtime, or in Kaggle with Accelerator GPU T4 and Internet on. The notebook stops if the hosted runtime has no CUDA device.
 
 ## Outputs
 
