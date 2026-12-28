@@ -1,0 +1,2 @@
+reports/official_run/** text eol=lf
+reports/official_run/**/*.png binary

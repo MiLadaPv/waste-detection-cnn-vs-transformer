@@ -1,6 +1,6 @@
 # CNN vs Transformer on TACO: quality and efficiency
 
-This note reports the finished comparison of YOLOv8 and RT-DETR on the TACO-10 waste-detection split. All numbers below come from the Kaggle T4 run of `notebooks/taco_cnn_vs_transformer.ipynb`.
+This note reports the finished comparison of YOLOv8 and RT-DETR on the TACO-10 waste-detection split. All numbers below come from the Kaggle T4 run of `notebooks/taco_cnn_vs_transformer.ipynb`. The public notebook is https://www.kaggle.com/code/milanapetskalyova/taco-cnn-vs-transformer. Epoch logs and `args.yaml` from that run are in `reports/official_run/`.
 
 ## Setup
 
@@ -63,7 +63,7 @@ On the T4, YOLOv8s is about 2.8 times faster than RT-DETR-L and uses less GPU me
 
 ## Trade-off
 
-The accuracy-speed plots are in `reports/figures/`.
+The accuracy-speed plots are in `reports/figures/`. Their vertical axis is mAP@0.5, not the primary metric mAP@0.5:0.95. The ranking is the same: RT-DETR-L is higher and slower, YOLOv8s is fastest, and YOLOv8m stays close to YOLOv8s.
 
 - If the sorter can spend about 62 ms per frame on a T4-class GPU, RT-DETR-L is the better detector: higher mAP and higher precision.
 - If the budget is closer to 20–40 ms, or if the device is a CPU, YOLOv8s is the better choice. It keeps almost the same mAP as YOLOv8m and is the fastest of the three models.

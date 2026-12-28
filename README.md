@@ -46,6 +46,25 @@ Use `train --force` to start that model again.
 
 Training needs a GPU. Open `notebooks/taco_cnn_vs_transformer.ipynb` in Google Colab with a T4 runtime, or in Kaggle with Accelerator GPU T4 and Internet on. The notebook stops if the hosted runtime has no CUDA device.
 
+The finished Kaggle notebook is public:
+
+https://www.kaggle.com/code/milanapetskalyova/taco-cnn-vs-transformer
+
+## Reproducibility
+
+The official numbers come from one Kaggle T4 run with `seed=42`, `imgsz=640`, 60 epochs and patience 20. The split is 1200 / 150 / 150 images.
+
+To repeat the experiment, run the notebook or the commands above. `train` reuses a finished checkpoint when `TRAINING_COMPLETE` and `best.pt` are present.
+
+To check the finished run without retraining:
+
+1. Compare `reports/results/quality.csv` and `speed.csv` with the table below.
+2. Confirm `reports/results/per_class.csv` has 521 test objects, and that the mean per-class mAP matches the aggregate score.
+3. Read `reports/official_run/runs/<model>/args.yaml` and `results.csv`. Each log has 60 epochs.
+4. Use `reports/official_run/benchmark_protocol.md` for the latency measurement.
+
+Git does not store TACO images or `runs/`. The official fine-tuned checkpoints are listed in `reports/official_run/weights.md` and published as a GitHub Release. The local folder `runs/yolov8s` from a one-epoch CPU smoke test is a separate run. The public Kaggle version was saved without rerunning training, so that page is the notebook itself; the epoch logs and tables are in this repository.
+
 ## Results
 
 The comparison was trained and evaluated on a Kaggle Tesla T4. Test metrics and the trade-off discussion are in [`reports/analysis.md`](reports/analysis.md).
@@ -62,9 +81,10 @@ RT-DETR-L is the most accurate model. YOLOv8s is the fastest. YOLOv8m does not i
 
 - `reports/analysis.md`: CNN vs Transformer comparison
 - `reports/results/quality.csv`, `speed.csv`, `comparison.csv`, `per_class.csv`, `summary.md`
-- `reports/figures/map_vs_params.png`, `map_vs_fps_{cuda,cpu}.png`
+- `reports/official_run/`: Kaggle `args.yaml`, 60-epoch `results.csv`, training curves, test plots and the latency protocol
+- `reports/figures/map_vs_params.png`, `map_vs_fps_{cuda,cpu}.png` (vertical axis: mAP@0.5)
 - `reports/qualitative/<model>/`: prediction images on the test split
-- `runs/<model>/`: Ultralytics training curves and checkpoints
+- `runs/<model>/`: Ultralytics training curves and checkpoints, created when the experiment is run locally or on Kaggle
 
 ## Datasets beyond TACO
 
