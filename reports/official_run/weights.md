@@ -10,4 +10,6 @@ These are the `best.pt` files from the finished Kaggle T4 run. They are not the 
 
 The archive `official-best-weights.zip` is 129640106 bytes, SHA256 `e3ad76c4548082c217aa9f704314bc10172e993ce15f2f7757bca3a85bf96cd2`.
 
-Git ignores `*.pt`, so the checkpoints are published as a GitHub Release rather than as repository files.
+Git ignores `*.pt`, so the checkpoints are published as a GitHub Release rather than as repository files:
+
+https://github.com/MiLadaPv/waste-detection-cnn-vs-transformer/releases/tag/official-kaggle-t4

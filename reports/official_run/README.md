@@ -26,6 +26,6 @@ YOLO and RT-DETR log different loss terms, so absolute loss values must not be c
 
 ## Checkpoints and data
 
-The TACO image split and the full `runs/` directories stay out of Git. The official `best.pt` files are listed in `weights.md` and published as a GitHub Release, because Git ignores `*.pt`.
+The TACO image split and the full `runs/` directories stay out of Git. The official `best.pt` files are listed in `weights.md` and published at https://github.com/MiLadaPv/waste-detection-cnn-vs-transformer/releases/tag/official-kaggle-t4.
 
 To repeat the experiment, use `configs/taco.yaml` and `notebooks/taco_cnn_vs_transformer.ipynb` on a T4 GPU. To check the finished numbers without retraining, use the tables and logs in `reports/`.

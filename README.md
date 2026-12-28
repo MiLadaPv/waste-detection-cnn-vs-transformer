@@ -63,7 +63,11 @@ To check the finished run without retraining:
 3. Read `reports/official_run/runs/<model>/args.yaml` and `results.csv`. Each log has 60 epochs.
 4. Use `reports/official_run/benchmark_protocol.md` for the latency measurement.
 
-Git does not store TACO images or `runs/`. The official fine-tuned checkpoints are listed in `reports/official_run/weights.md` and published as a GitHub Release. The local folder `runs/yolov8s` from a one-epoch CPU smoke test is a separate run. The public Kaggle version was saved without rerunning training, so that page is the notebook itself; the epoch logs and tables are in this repository.
+Git does not store TACO images or `runs/`. The official fine-tuned checkpoints are listed in `reports/official_run/weights.md` and published here:
+
+https://github.com/MiLadaPv/waste-detection-cnn-vs-transformer/releases/tag/official-kaggle-t4
+
+The local folder `runs/yolov8s` from a one-epoch CPU smoke test is a separate run. The public Kaggle version was saved without rerunning training, so that page is the notebook itself; the epoch logs and tables are in this repository.
 
 ## Results
 
